@@ -98,11 +98,11 @@
 
 | # | 可证伪命题 | 证据（单测名/命令/日志行/落盘产物） | 状态 |
 |---|------------|-------------------------------------|------|
-| A1 | 工具面注册 5 个工具，名称逐字为 `checkpoint_create/list/verify/restore/cleanup` | 本会话工具面存在这 5 个工具 | 已验收 |
-| A2 | 存档结构 = `manifest.json` + `files/`（含 `storages/*.json` 与 `AGENTS.md`） | `E:\alice\.dsh\checkpoints\20260914-093844-d8db5c\manifest.json`：files 键 4 个（`agent_memory.json` 2,185,549B 等），各带 sha256+size | 已验收 |
-| A3 | id 形如 `YYYYMMDD-HHmmss-uuid6` | 实测目录名 `20260914-093844-d8db5c` | 已验收 |
-| A4 | 只快照 storages 顶层 `*.json`，不含子目录 | 同一 manifest 无 `storages/session_projcache/sessions/*` 键 | 已验收 |
-| A5 | 清理生效：存档目录数 ≤ `keepCount`(10) | 目录列举恰为 10 个 | 已验收（间接） |
+| A1 | 工具面注册 5 个工具，名称逐字为 `checkpoint_create/list/verify/restore/cleanup` | 本会话工具面存在这 5 个工具 | ✔ 已实测 |
+| A2 | 存档结构 = `manifest.json` + `files/`（含 `storages/*.json` 与 `AGENTS.md`） | `E:\alice\.dsh\checkpoints\20260914-093844-d8db5c\manifest.json`：files 键 4 个（`agent_memory.json` 2,185,549B 等），各带 sha256+size | ✔ 已实测 |
+| A3 | id 形如 `YYYYMMDD-HHmmss-uuid6` | 实测目录名 `20260914-093844-d8db5c` | ✔ 已实测 |
+| A4 | 只快照 storages 顶层 `*.json`，不含子目录 | 同一 manifest 无 `storages/session_projcache/sessions/*` 键 | ✔ 已实测 |
+| A5 | 清理生效：存档目录数 ≤ `keepCount`(10) | 目录列举恰为 10 个 | ✔ 已实测（间接） |
 | A6 | **具备**自动化回归：`tests/pure.test.mjs` 覆盖决策/校验纯函数 | `npm test` → `tests 23 / pass 23 / fail 0` | 已实测（2026-09-14；本条原判「无 `tests/`」→ 已闭环，见 §9） |
 | A7 | 恢复可逆：覆盖前备份到 `.pre-restore-<stamp>/` | 跑 `checkpoint_restore` → 列 `<checkpointDir>/.pre-restore-*` + 工具返回的 backedUp 计数 | 待验收 |
 | A8 | 显式 id 恢复不做健康校验（可从坏存档恢复） | 手工损坏副本内一个文件 → `checkpoint_restore(id=该点)` → 观察是否仍恢复 | 待验收 |
