@@ -166,7 +166,9 @@ export function apply(ctx: Context, config: Config): void {
       execFile(
         cmd,
         config.gitVaultCommand.slice(1),
-        { cwd: process.cwd(), timeout: 60_000, maxBuffer: 1024 * 1024 },
+        // gitVaultCommand 的典型值是 ["wsl.exe", ...]：Windows 上不隐藏就会由
+        // Windows Terminal 接管成一个可见窗口，而心跳存档每 3 小时触发一次。
+        { cwd: process.cwd(), timeout: 60_000, maxBuffer: 1024 * 1024, windowsHide: true },
         (err: Error | null, stdout: string, stderr: string) => {
           if (err === null) {
             logger.info(`[git-vault] ${note} ✓`)
